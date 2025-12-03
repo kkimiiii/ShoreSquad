@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Rally your crew, track weather, and hit the next beach cleanup with ShoreSquad - the ultimate eco-action map app for young environmentalists!">
+    <meta name="keywords"
+        content="beach cleanup, environment, eco-action, weather tracking, social activism, marine conservation">
+    <meta name="author" content="ShoreSquad Team">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://shoresquad.app/">
+    <meta property="og:title" content="ShoreSquad - Rally Your Crew for Beach Cleanup">
+    <meta property="og:description"
+        content="Track weather, find events, and connect with your eco-crew for the next beach cleanup adventure!">
+    <meta property="og:image" content="assets/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://shoresquad.app/">
+    <meta property="twitter:title" content="ShoreSquad - Rally Your Crew for Beach Cleanup">
+    <meta property="twitter:description"
+        content="Track weather, find events, and connect with your eco-crew for the next beach cleanup adventure!">
+    <meta property="twitter:image" content="assets/images/twitter-image.jpg">
+
+    <!-- PWA -->
+    <meta name="theme-color" content="#006B96">
+    <link rel="manifest" href="manifest.json">
+    <link rel="apple-touch-icon" href="assets/images/icon-192.png">
+
+    <!-- Preload critical resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+        integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+    <title>ShoreSquad - Rally Your Crew for Beach Cleanup</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body>
+    <!-- Skip to main content for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <!-- Navigation -->
+    <nav class="navbar" role="navigation" aria-label="Main navigation">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <img src="assets/images/logo.svg" alt="ShoreSquad Logo" class="logo">
+                <span class="brand-name">ShoreSquad</span>
+            </div>
+            <button class="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false">
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+                <span class="hamburger"></span>
+            </button>
+            <ul class="nav-menu" role="menubar">
+                <li role="none"><a href="#hero" role="menuitem">Home</a></li>
+                <li role="none"><a href="#map-section" role="menuitem">Find Events</a></li>
+                <li role="none"><a href="#weather-section" role="menuitem">Weather</a></li>
+                <li role="none"><a href="#crew-section" role="menuitem">My Crew</a></li>
+                <li role="none"><a href="#about" role="menuitem">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header id="hero" class="hero">
+        <div class="hero-content">
+            <h1 class="hero-title">Rally Your Crew, Clean the Shore! 🌊</h1>
+            <p class="hero-subtitle">Track weather, find beach cleanup events, and connect with your eco-squad for the
+                ultimate environmental action!</p>
+            <div class="hero-actions">
+                <button class="cta-button primary" id="find-events-btn">
+                    <span class="button-icon">📍</span>
+                    Find Events Near Me
+                </button>
+                <button class="cta-button secondary" id="join-crew-btn">
+                    <span class="button-icon">👥</span>
+                    Join a Crew
+                </button>
+            </div>
+            <div class="hero-stats">
+                <div class="stat">
+                    <span class="stat-number" id="beaches-cleaned">247</span>
+                    <span class="stat-label">Beaches Cleaned</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="active-crews">89</span>
+                    <span class="stat-label">Active Crews</span>
+                </div>
+                <div class="stat">
+                    <span class="stat-number" id="trash-collected">12.5k</span>
+                    <span class="stat-label">lbs Trash Removed</span>
+                </div>
+            </div>
+        </div>
+        <div class="hero-visual">
+            <div class="wave-animation"></div>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Map Section -->
+        <section id="map-section" class="map-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Find Your Next Beach Cleanup 🗺️</h2>
+                    <p>Discover cleanup events near you and see real-time weather conditions</p>
+                </div>
+                <div class="map-controls">
+                    <button class="control-btn active" data-filter="all">All Events</button>
+                    <button class="control-btn" data-filter="today">Today</button>
+                    <button class="control-btn" data-filter="weekend">This Weekend</button>
+                    <button class="control-btn" data-filter="my-crews">My Crews</button>
+                </div>
+                <div id="map" class="map-container" role="application"
+                    aria-label="Interactive map showing beach cleanup events"></div>
+                <div class="map-legend">
+                    <div class="legend-item">
+                        <span class="marker active"></span>
+                        <span>Active Events</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="marker upcoming"></span>
+                        <span>Upcoming Events</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="marker completed"></span>
+                        <span>Completed</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Weather Section -->
+        <section id="weather-section" class="weather-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Weather Conditions 🌤️</h2>
+                    <p>Check conditions before you head out to the beach</p>
+                </div>
+                <div class="weather-grid">
+                    <div class="current-weather card">
+                        <h3>Current Conditions</h3>
+                        <div class="weather-display" id="current-weather">
+                            <div class="loading-spinner" aria-label="Loading weather data"></div>
+                        </div>
+                    </div>
+                    <div class="forecast card">
+                        <h3>5-Day Forecast</h3>
+                        <div class="forecast-list" id="weather-forecast">
+                            <div class="loading-spinner" aria-label="Loading forecast data"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Crew Section -->
+        <section id="crew-section" class="crew-section">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Your Eco Squad 👥</h2>
+                    <p>Connect with like-minded environmental warriors</p>
+                </div>
+                <div class="crew-dashboard">
+                    <div class="my-crews card">
+                        <h3>My Crews</h3>
+                        <div id="crew-list" class="crew-list">
+                            <!-- Crew items will be populated by JS -->
+                        </div>
+                        <button class="add-crew-btn" id="create-crew-btn">
+                            <span class="plus-icon">+</span>
+                            Create New Crew
+                        </button>
+                    </div>
+                    <div class="crew-activity card">
+                        <h3>Recent Activity</h3>
+                        <div id="activity-feed" class="activity-feed">
+                            <!-- Activity items will be populated by JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="about-section">
+            <div class="container">
+                <div class="about-content">
+                    <div class="about-text">
+                        <h2>Why ShoreSquad Matters 🌍</h2>
+                        <p>Every year, millions of tons of plastic waste end up in our oceans, harming marine life and
+                            ecosystems. ShoreSquad empowers young people to take direct action by making beach cleanups
+                            social, fun, and impactful.</p>
+                        <div class="impact-stats">
+                            <div class="impact-item">
+                                <h4>Community Driven</h4>
+                                <p>Connect with local environmental groups and build lasting friendships through shared
+                                    action.</p>
+                            </div>
+                            <div class="impact-item">
+                                <h4>Data Powered</h4>
+                                <p>Real-time weather tracking and location services help you plan the perfect cleanup
+                                    day.</p>
+                            </div>
+                            <div class="impact-item">
+                                <h4>Gamified Experience</h4>
+                                <p>Earn badges, track your impact, and compete with other crews to maximize
+                                    environmental benefits.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="about-visual">
+                        <img src="assets/images/beach-cleanup-team.jpg" alt="Young people cleaning up a beach together"
+                            class="about-image">
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <img src="assets/images/logo.svg" alt="ShoreSquad Logo" class="footer-logo">
+                    <p>Empowering youth to protect our oceans, one beach at a time.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="link-group">
+                        <h4>Get Started</h4>
+                        <ul>
+                            <li><a href="#map-section">Find Events</a></li>
+                            <li><a href="#crew-section">Join a Crew</a></li>
+                            <li><a href="/signup">Sign Up</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>Resources</h4>
+                        <ul>
+                            <li><a href="/guide">Cleanup Guide</a></li>
+                            <li><a href="/impact">Impact Tracker</a></li>
+                            <li><a href="/blog">Blog</a></li>
+                        </ul>
+                    </div>
+                    <div class="link-group">
+                        <h4>Connect</h4>
+                        <ul>
+                            <li><a href="/contact">Contact Us</a></li>
+                            <li><a href="https://twitter.com/shoresquad" target="_blank" rel="noopener">Twitter</a></li>
+                            <li><a href="https://instagram.com/shoresquad" target="_blank" rel="noopener">Instagram</a>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 ShoreSquad. All rights reserved. Made with 💚 for our planet.</p>
+                <div class="footer-legal">
+                    <a href="/privacy">Privacy Policy</a>
+                    <a href="/terms">Terms of Service</a>
+                    <a href="/accessibility">Accessibility</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="modal-overlay" class="modal-overlay" aria-hidden="true">
+        <div class="modal" role="dialog" aria-labelledby="modal-title" aria-describedby="modal-description">
+            <div class="modal-header">
+                <h3 id="modal-title">Modal Title</h3>
+                <button class="modal-close" aria-label="Close modal">&times;</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Modal content will be populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+        integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script src="js/app.js"></script>
+
+    <!-- Service Worker Registration -->
+    <script>
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('/sw.js')
+                    .then(function (registration) {
+                        console.log('SW registered: ', registration);
+                    }).catch(function (registrationError) {
+                        console.log('SW registration failed: ', registrationError);
+                    });
+            });
+        }
+    </script>
+</body>
+
+</html>

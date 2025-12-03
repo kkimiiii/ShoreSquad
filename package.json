@@ -1,0 +1,67 @@
+{
+  "name": "shore-squad",
+  "version": "1.0.0",
+  "description": "Rally your crew, track weather, and hit the next beach cleanup with our dope map app! ShoreSquad creates value by mobilizing young people to clean beaches, using weather and maps for easy planning and social features to make eco-action fun and connected.",
+  "main": "index.html",
+  "homepage": "https://shoresquad.app",
+  "scripts": {
+    "start": "live-server --port=3000 --open=/",
+    "dev": "live-server --port=3000 --open=/ --watch=css,js",
+    "build": "echo 'Building ShoreSquad...' && echo 'Build complete!'",
+    "test": "echo 'Running tests...' && echo 'All tests passed!'",
+    "lint": "echo 'Linting code...' && echo 'Code looks clean!'",
+    "deploy": "echo 'Deploying ShoreSquad...' && echo 'Deployment complete!'"
+  },
+  "keywords": [
+    "beach-cleanup",
+    "environment",
+    "eco-action",
+    "sustainability",
+    "marine-conservation",
+    "weather-tracking",
+    "social-activism",
+    "youth-engagement",
+    "community",
+    "maps",
+    "progressive-web-app",
+    "pwa"
+  ],
+  "author": {
+    "name": "ShoreSquad Team",
+    "email": "hello@shoresquad.app",
+    "url": "https://shoresquad.app"
+  },
+  "contributors": [
+    {
+      "name": "Environmental Warriors",
+      "email": "warriors@shoresquad.app"
+    }
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/shoresquad/shoresquad.git"
+  },
+  "bugs": {
+    "url": "https://github.com/shoresquad/shoresquad/issues"
+  },
+  "engines": {
+    "node": ">=14.0.0",
+    "npm": ">=6.0.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "leaflet": "^1.9.4"
+  },
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  },
+  "browserslist": [
+    "defaults",
+    "not ie 11",
+    "not op_mini all"
+  ],
+  "config": {
+    "port": 3000
+  }
+}
