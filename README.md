@@ -2,9 +2,9 @@
 
 <div align="center">
   <img src="assets/images/logo.svg" alt="ShoreSquad Logo" width="200" height="200">
-  
+
   <p><strong>Rally your crew, track weather, and hit the next beach cleanup with our dope map app!</strong></p>
-  
+
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
   [![Made with Love](https://img.shields.io/badge/Made%20with-💚-green.svg)](https://github.com/shoresquad/shoresquad)
